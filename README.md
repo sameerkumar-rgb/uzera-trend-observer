@@ -1,61 +1,93 @@
 # Uzera Content Discovery RAG
 
-A Retrieval-Augmented Generation system built specifically for Uzera's content discovery and launch strategy. Ask natural language questions about communities, trends, predictions, and posting strategy.
+A full-stack RAG system for Uzera's content discovery and launch strategy. Ask natural language questions about communities, trends, predictions, competitors, and posting strategy.
+
+## Features
+
+- **Web UI** — Chat interface + live API validation dashboard
+- **Chat Widget** — Embeddable widget for the Customer Discovery Tracker
+- **Live Validation** — Real-time search across Reddit, HN, Dev.to, GitHub
+- **Discord Bot** — `!ask`, `!trends`, `!validate` commands
+- **Slack Bot** — @mention or DM to query the knowledge base
+- **CLI** — Terminal-based interactive Q&A
 
 ## Architecture
 
 ```
-knowledge/              ChromaDB
-  communities.txt  →  ┌──────────┐     ┌────────────┐
-  trends.txt       →  │ Chunking │ ──→ │ Embeddings │ ──→ Vector Store
-  predictions.txt  →  └──────────┘     └────────────┘        ↓
-  strategy.txt     →                                    Similarity Search
-                                                             ↓
-User Question ──→ Embedding ──→ Top-K Chunks ──→ GPT-4o-mini ──→ Answer
+knowledge/ (8 files)        Flask Web Server (:5000)
+  communities.txt      →   ┌──────────────────────────┐
+  trends.txt           →   │  /api/ask    → RAG Query  │ ← Web UI
+  predictions.txt      →   │  /api/ingest → Re-index   │ ← Chat Widget
+  strategy.txt         →   │  /api/validate/* → Live   │ ← Discord Bot
+  market-data.txt      →   │  /api/status → Health     │ ← Slack Bot
+  competitor-landscape  →   └──────────────────────────┘
+  mcp-ecosystem.txt    →        ↓              ↓
+  agent-sprawl-gov.txt →   ChromaDB        OpenAI API
+                          (vectors)    (embeddings + LLM)
 ```
 
-## Setup
+## Quick Start
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env
-# Add your OpenAI API key to .env
+cp .env.example .env        # Add your OpenAI API key
+python server.py            # Web UI at http://localhost:5000
 ```
 
 ## Usage
 
-### Interactive mode (auto-ingests on first run)
+### Web UI
 ```bash
-python app.py
+python server.py            # Opens at http://localhost:5000
+```
+Two tabs: **Ask RAG** (chat) and **Live Validation** (real-time API search).
+
+### CLI
+```bash
+python app.py               # Interactive terminal chat
+python query.py "question"  # Single question
 ```
 
-### Example questions
-- "Which communities should I post to about MCP integration?"
-- "What are the hottest trends this week?"
-- "Give me a launch day checklist"
-- "What content should I post on Reddit tier 1 communities?"
-- "Which trends are predicted to explode in 2-4 weeks?"
-- "What's the best time to post on Hacker News?"
-- "What topics should I avoid posting about?"
+### Embed in Customer Discovery Tracker
+Already connected! Start the server, then open the Customer Discovery dashboard.
+A chat bubble appears in the bottom-right corner.
 
-### Manual commands
+### Discord Bot
 ```bash
-python ingest.py                    # Re-ingest knowledge base
-python ingest.py path/to/docs/     # Ingest additional documents
-python query.py "your question"    # Single question mode
+pip install discord.py
+python discord_bot.py       # Requires DISCORD_TOKEN in .env
 ```
+Commands: `!ask <question>`, `!trends`, `!validate <topic>`
+
+### Slack Bot
+```bash
+pip install slack-bolt
+python slack_bot.py         # Requires SLACK_BOT_TOKEN + SLACK_APP_TOKEN in .env
+```
+Usage: @mention the bot or DM it directly.
+
+## Deploy
+
+### Docker
+```bash
+docker build -t uzera-rag .
+docker run -p 5000:5000 --env-file .env uzera-rag
+```
+
+### Railway / Render
+Push to GitHub, connect the repo, set `OPENAI_API_KEY` env var. Uses `Procfile`.
 
 ## Knowledge Base
 
-The `knowledge/` directory contains structured data from the Customer Discovery Tracker:
-
 | File | Contents |
 |------|----------|
-| `communities.txt` | 50+ communities across Reddit, Dev.to, HN, Discord, Slack, etc. |
-| `trends.txt` | Daily trends, weekly digest, monthly report with heat scores |
-| `predictions.txt` | 6 predicted trends with confidence levels and timing |
-| `strategy.txt` | Posting rules, launch schedule, UTM templates, content ideas |
+| `communities.txt` | 50+ communities, X/Twitter PMF accounts, posting angles |
+| `trends.txt` | 8 daily trends, weekly digest, monthly report |
+| `predictions.txt` | 6 predicted trends with confidence and timing |
+| `strategy.txt` | Posting rules, launch schedule, UTM templates |
+| `market-data.txt` | $10.8B market, 95% adoption, tool market share |
+| `competitor-landscape.txt` | Competitors, positioning, content angles |
+| `mcp-ecosystem.txt` | 97M SDK downloads, context file limitations |
+| `agent-sprawl-governance.txt` | Gartner data, 150K agents/enterprise by 2028 |
 
-## Adding Knowledge
-
-Drop `.txt` or `.pdf` files into `knowledge/` and run `python ingest.py` or type `reindex` in the interactive app.
+Add `.txt` or `.pdf` files to `knowledge/`, then click **Re-index** in the web UI.
