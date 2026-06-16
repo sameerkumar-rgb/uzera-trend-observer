@@ -218,3 +218,37 @@ Note: Invite-only. Need access first.
 Hacker Noon (Tier 2, Week 2): Guest post. Strong SEO.
 Medium via publications (Tier 2, Week 2): Publish in Better Programming, Towards Data Science, or Level Up Coding.
 daily.dev (Tier 3, Week 2): Dev news aggregator. May auto-pick up blog posts.
+
+DISCORD (Additional)
+--------------------
+
+Midjourney / AI general servers (DC6, Low Priority):
+Broader AI audience. Lower conversion but high visibility. Only if you have time.
+
+X / TWITTER — STRONG PMF ACCOUNTS & COMMUNITIES
+=================================================
+These accounts have the strongest Product-Market Fit for Uzera. Their audiences already experience context drift and need shared memory across AI coding agents.
+
+X1: @claudeai (Official Claude account)
+Why PMF: Their audience IS your audience — Claude Code users hitting context limits daily.
+Strategy: Reply to threads about context management, quote-tweet with Uzera's angle.
+
+X2: @AnthropicAI (Anthropic official)
+Why PMF: Posts about Claude Code, MCP, agent autonomy. Reply threads are full of power users.
+Strategy: Engage in replies when they post about Claude Code or MCP features.
+
+X3: @cursor_ai / @CursorHQ (Cursor official)
+Why PMF: Their replies are filled with users asking for better context persistence.
+Strategy: Reply to feature request threads with how Uzera solves context sharing.
+
+X4: @MCP_Community (MCP ecosystem account)
+Why PMF: Highlights MCP projects. Uzera's MCP integration is a direct fit for a product highlight.
+Strategy: DM or tag them for a product highlight feature.
+
+X5: @bcherny (Boris Cherny, Creator of Claude Code)
+Why PMF: His threads attract the exact power users who need shared agent context.
+Strategy: Engage in replies to his Claude Code threads.
+
+X6: Claude Community Ambassadors (Anthropic's program for local AI builder communities)
+Why PMF: These ambassadors amplify tools in the Claude ecosystem.
+Strategy: Connect with ambassadors to get Uzera featured in local meetups and posts.

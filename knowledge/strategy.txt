@@ -78,6 +78,17 @@ Pre-configured sources:
 - indiehackers, discord_claude, discord_cursor
 - linkedin, twitter, hashnode, medium, lobsters
 
+DEV.TO POST SCHEDULE
+---------------------
+1. Pre-launch: "How does your team keep AI coding agents consistent?" (tagged #discuss, #ai)
+2. Launch day: "Show Dev: Uzera, the knowledge layer for AI coding agents" (tagged #showdev, #ai, #devops)
+3. Week 1: "Set up a shared Knowledge Tree for your coding agents in 5 minutes" (tagged #tutorial, #ai, #productivity)
+4. Week 2: "Why we built structured Knowledge Trees instead of embeddings" (tagged #ai, #devops)
+
+HASHNODE TIP
+------------
+Publish on your own Hashnode blog (blog.uzera.com or similar). Hashnode lets you use a custom domain, and posts get indexed by Google under your domain. Better for SEO than Dev.to where content lives on dev.to's domain.
+
 CONTENT TONE BY PLATFORM
 --------------------------
 Reddit: Technical, honest, no marketing speak. Lead with problem. "We built X because Y was broken."
