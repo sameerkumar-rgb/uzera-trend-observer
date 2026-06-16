@@ -8,7 +8,11 @@ from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 import config
 
-app = Flask(__name__, static_folder="web", static_url_path="")
+# Detect Vercel serverless environment
+IS_VERCEL = os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME")
+
+web_folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web")
+app = Flask(__name__, static_folder=web_folder, static_url_path="")
 CORS(app)
 
 
