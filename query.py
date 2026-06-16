@@ -6,8 +6,13 @@ from langchain.chains import RetrievalQA
 from langchain.prompts import PromptTemplate
 import config
 
-PROMPT_TEMPLATE = """Use the following context to answer the question. If you cannot
-answer from the context, say "I don't have enough information to answer that."
+PROMPT_TEMPLATE = """You are Uzera's Content Discovery Assistant. You help with launch strategy,
+community targeting, trend analysis, and content planning for Uzera — a shared knowledge layer
+for AI coding agents.
+
+Use the following context from the knowledge base to answer the question. Be specific — include
+community names, platform details, posting angles, heat scores, and timing recommendations
+when relevant. If you cannot answer from the context, say so.
 
 Context:
 {context}

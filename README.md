@@ -1,59 +1,61 @@
-# RAG Model
+# Uzera Content Discovery RAG
 
-A Retrieval-Augmented Generation (RAG) system that lets you ingest documents and ask questions about them using natural language.
+A Retrieval-Augmented Generation system built specifically for Uzera's content discovery and launch strategy. Ask natural language questions about communities, trends, predictions, and posting strategy.
 
 ## Architecture
 
 ```
-Documents → Chunking → Embeddings → ChromaDB (Vector Store)
-                                          ↓
-User Question → Embedding → Similarity Search → Top-K Chunks → LLM → Answer
+knowledge/              ChromaDB
+  communities.txt  →  ┌──────────┐     ┌────────────┐
+  trends.txt       →  │ Chunking │ ──→ │ Embeddings │ ──→ Vector Store
+  predictions.txt  →  └──────────┘     └────────────┘        ↓
+  strategy.txt     →                                    Similarity Search
+                                                             ↓
+User Question ──→ Embedding ──→ Top-K Chunks ──→ GPT-4o-mini ──→ Answer
 ```
 
 ## Setup
 
-1. Install dependencies:
 ```bash
 pip install -r requirements.txt
-```
-
-2. Configure your API key:
-```bash
 cp .env.example .env
-# Edit .env and add your OpenAI API key
+# Add your OpenAI API key to .env
 ```
 
 ## Usage
 
-### Ingest documents
+### Interactive mode (auto-ingests on first run)
 ```bash
-python ingest.py path/to/document.txt
-python ingest.py path/to/document.pdf
-python ingest.py path/to/directory/     # ingests all .txt files
+python app.py
 ```
 
-### Ask questions
+### Example questions
+- "Which communities should I post to about MCP integration?"
+- "What are the hottest trends this week?"
+- "Give me a launch day checklist"
+- "What content should I post on Reddit tier 1 communities?"
+- "Which trends are predicted to explode in 2-4 weeks?"
+- "What's the best time to post on Hacker News?"
+- "What topics should I avoid posting about?"
+
+### Manual commands
 ```bash
-python query.py "What is this document about?"
+python ingest.py                    # Re-ingest knowledge base
+python ingest.py path/to/docs/     # Ingest additional documents
+python query.py "your question"    # Single question mode
 ```
 
-### Interactive mode
-```bash
-python app.py                          # Q&A on already-ingested docs
-python app.py path/to/document.txt     # ingest first, then Q&A
-```
+## Knowledge Base
 
-## Configuration
+The `knowledge/` directory contains structured data from the Customer Discovery Tracker:
 
-Edit `config.py` to customize:
-- `EMBEDDING_MODEL` — OpenAI embedding model (default: `text-embedding-3-small`)
-- `LLM_MODEL` — Chat model (default: `gpt-4o-mini`)
-- `CHUNK_SIZE` — Text chunk size in characters (default: 500)
-- `TOP_K` — Number of chunks retrieved per query (default: 5)
+| File | Contents |
+|------|----------|
+| `communities.txt` | 50+ communities across Reddit, Dev.to, HN, Discord, Slack, etc. |
+| `trends.txt` | Daily trends, weekly digest, monthly report with heat scores |
+| `predictions.txt` | 6 predicted trends with confidence levels and timing |
+| `strategy.txt` | Posting rules, launch schedule, UTM templates, content ideas |
 
-## Tech Stack
+## Adding Knowledge
 
-- **LangChain** — orchestration
-- **OpenAI** — embeddings + LLM
-- **ChromaDB** — vector storage
-- **PyPDF** — PDF parsing
+Drop `.txt` or `.pdf` files into `knowledge/` and run `python ingest.py` or type `reindex` in the interactive app.

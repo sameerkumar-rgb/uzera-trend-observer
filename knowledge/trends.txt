@@ -1,0 +1,160 @@
+UZERA CONTENT DISCOVERY - TREND INTELLIGENCE
+==============================================
+Last Updated: 2026-06-08
+
+DAILY TRENDS (Ranked by Heat Score)
+====================================
+
+1. AGENT SPRAWL CRISIS
+Heat: 95/100 | Velocity: Rising
+Platforms: Reddit, LinkedIn, Hacker News
+Communities: r/devops, r/ExperiencedDevs, r/softwarearchitecture, LinkedIn, Hacker News
+Summary: Gartner published 6 steps to manage AI agent sprawl. Microsoft Build 2026 (June 2) made agent governance the headline. Multiple viral LinkedIn posts calling it 'the microservices crisis of 2026'.
+Data Points:
+- Gartner report: 6 steps to manage agent sprawl (April 2026)
+- Microsoft Build 2026 keynote on agent security (June 2, 2026)
+- Databricks blog: Governing coding agent sprawl with Unity AI Gateway
+- LinkedIn viral posts on agent governance reaching 50K+ impressions
+Uzera Angle: Position as the governance layer — one Knowledge Tree that every coding agent reads before writing code. Audit trail across all agents.
+Content Ideas:
+- LinkedIn Post: "Agent sprawl is the microservices crisis of 2026. Here's the missing governance layer." (HIGH engagement)
+- Reddit Thread: "How do you govern 4+ AI coding agents on one codebase? Here's what we built." (HIGH engagement)
+- Dev.to Article: "From Microservice Sprawl to Agent Sprawl: What DevOps Teams Need Now" (MEDIUM engagement)
+
+2. MCP PROTOCOL EXPLOSION
+Heat: 92/100 | Velocity: Rising
+Platforms: Reddit, Dev.to, Discord, Hacker News
+Communities: r/ClaudeAI, r/cursor, r/programming, Dev.to, Anthropic Discord
+Summary: MCP hit 97M monthly SDK downloads, 10K+ public servers. Every major AI vendor now supports it. 2026 roadmap focuses on enterprise observability and auth. Dev.to flooded with MCP guides.
+Data Points:
+- 97M monthly SDK downloads across Python & TypeScript
+- 10,000+ active public MCP servers
+- Anthropic donated MCP to Linux Foundation's Agentic AI Foundation
+- Docker launched MCP Catalog with Stripe, Elastic, New Relic integrations
+- 2026 roadmap: stateless HTTP core, MCP Apps, Tasks extension, OAuth/OIDC auth
+Uzera Angle: Native MCP integration is Uzera's superpower. Tutorial content showing how Knowledge Trees plug into any MCP-compatible agent.
+Content Ideas:
+- Tutorial: "Connect Uzera's Knowledge Tree to Claude Code + Cursor via MCP in 5 Minutes" (VERY HIGH engagement)
+- Discord Showcase: "Demo: MCP Knowledge Tree queried by Claude Code before every code generation" (HIGH engagement)
+- Hashnode Article: "Why MCP + Knowledge Trees > MCP + RAG for Coding Agents" (MEDIUM engagement)
+
+3. MULTI-AGENT WORKFLOWS NOW TABLE STAKES
+Heat: 90/100 | Velocity: Stable
+Platforms: Reddit, Hacker News, Product Hunt, Discord
+Communities: r/ChatGPTCoding, r/ClaudeAI, r/cursor, r/vibecoding, Product Hunt
+Summary: Every major AI coding tool shipped multi-agent capabilities in the same 2-week window in Feb 2026. Running multiple agents simultaneously is now table stakes. The problem shifted from 'can I use agents?' to 'how do I keep them consistent?'
+Data Points:
+- Grok Build, Windsurf, Claude Code, Codex, Devin all shipped multi-agent in same 2-week window
+- Claude Code leads Reddit mentions at 226, Cursor at 219
+- 84% of developers now use or plan to use AI coding tools
+- 51% daily-user rate for AI coding tools
+- Developers averaging $150/month on AI coding tools
+Uzera Angle: Multi-agent is solved. Multi-agent consistency is not. Uzera is the shared memory that keeps them aligned.
+Content Ideas:
+- Reddit Post: "Multi-agent coding is now table stakes. Multi-agent consistency is the unsolved problem." (VERY HIGH engagement)
+- X/Twitter Thread: "Your team runs Claude Code + Cursor + Copilot. None of them know what the others decided." (HIGH engagement)
+- Product Hunt Launch: "Your AI agents are smart. But they don't talk to each other. Uzera fixes that." (VERY HIGH engagement)
+
+4. CONTEXT DRIFT = 65% OF AI FAILURES
+Heat: 88/100 | Velocity: Rising
+Platforms: Reddit, Medium, Hacker News
+Communities: r/MachineLearning, r/ExperiencedDevs, r/programming, Medium, Hacker News
+Summary: Zylos AI research found 65% of enterprise AI failures in 2025 were from context drift/memory loss, not context exhaustion. Context engineering is replacing prompt engineering as the key discipline.
+Data Points:
+- Zylos AI: 65% of enterprise AI failures = context drift or memory loss
+- Medium definitive guide on context management trending (May 2026)
+- arxiv paper: 'Codified Context: Infrastructure for AI Agents in Complex Codebases'
+- Multi-agent orchestration guides trending across all platforms
+Uzera Angle: Knowledge Trees are the structural solution to context drift. Not embeddings, not RAG — deterministic, versioned, auditable knowledge.
+Content Ideas:
+- Hacker News: "Show HN: We solved the 65% problem — structured Knowledge Trees for coding agent context" (VERY HIGH engagement)
+- Reddit Post: "65% of enterprise AI failures come from context drift. Here's why embeddings won't fix it." (HIGH engagement)
+- Medium Article: "Context Engineering for Coding Agents: Why Structure Beats Retrieval" (MEDIUM engagement)
+
+5. OPENCODE OPEN-SOURCE AGENT HYPE
+Heat: 85/100 | Velocity: Cooling
+Platforms: Hacker News, Reddit
+Communities: Hacker News, r/programming, r/opensource
+Summary: OpenCode hit #1 on HN and 167K GitHub stars. MIT-licensed, terminal-native, connects to 75+ LLM providers. Devs want open alternatives to Claude Code and Codex.
+Data Points:
+- 167K GitHub stars in ~3 months
+- MIT licensed, terminal-native
+- Connects to 75+ LLM providers including local Ollama
+- Hit #1 on Hacker News
+Uzera Angle: Uzera works with ANY agent — including OpenCode. Knowledge Trees are agent-agnostic via MCP.
+
+6. SELF-HOSTED & PRIVACY-FIRST AI
+Heat: 82/100 | Velocity: Rising
+Platforms: Reddit, Dev.to, Discord
+Communities: r/selfhosted, r/LocalLLaMA, Python Discord, Dev.to
+Summary: Self-hosted AI went mainstream in 2026. Nemotron 3 Super (120B MoE), Kimi K2.6 Thinking, DeepSeek-V4 leading open models. Privacy and data sovereignty driving enterprise adoption.
+Data Points:
+- Nemotron 3 Super: 120B MoE, activates only 12B params per token
+- Kimi K2.6: 78.57 Coding Avg, strongest open-source coding entry
+- Mac Studio M4 Ultra + 192GB runs 70B models comfortably
+- r/selfhosted: 400K+ members, growing fast
+Uzera Angle: BYOK, local-first Knowledge Trees. Your architecture decisions never leave your machine. Works with Ollama + any local model.
+
+7. VIBE CODING GOES MAINSTREAM
+Heat: 78/100 | Velocity: Stable
+Platforms: Reddit, X/Twitter
+Communities: r/vibecoding, r/ChatGPTCoding, r/learnprogramming, X/Twitter
+Summary: r/vibecoding grew from 0 to 89K members in under a year. Token limits cutting off mid-project is the #1 complaint. Beginners flooding in, needing consistency guides.
+Uzera Angle: Vibe coding breaks when agents contradict each other. Knowledge Trees keep the vibe consistent across sessions and tools.
+
+8. AI TOOL COST GOVERNANCE ($150/mo avg)
+Heat: 72/100 | Velocity: Rising
+Platforms: Reddit, Hacker News, Indie Hackers
+Communities: r/SaaS, r/startups, Indie Hackers, Hacker News
+Summary: Developers averaging $150/month on AI coding tools. SaaS stack consolidation trend — teams picking 3-4 anchor vendors instead of 15 tools.
+Uzera Angle: Uzera reduces wasted tokens by giving agents the right context upfront. One tool that makes all your other AI tools smarter.
+
+WEEKLY DIGEST (Week of 2026-06-02)
+===================================
+
+Top Trends by Average Heat:
+1. Agent Sprawl Crisis — 93 avg heat, UP, +12 WoW
+2. MCP Protocol Explosion — 91 avg heat, UP, +8 WoW
+3. Multi-Agent Table Stakes — 89 avg heat, STABLE, +2 WoW
+4. Context Drift Research — 87 avg heat, UP, +15 WoW
+5. Self-Hosted AI Mainstream — 81 avg heat, UP, +6 WoW
+6. OpenCode Open Source Hype — 80 avg heat, DOWN, -5 WoW
+7. Vibe Coding Mainstream — 77 avg heat, STABLE, +1 WoW
+8. AI Tool Cost Governance — 71 avg heat, UP, +9 WoW
+
+Key Events This Week:
+- June 2: Microsoft Build 2026 — Agent security and governance headline (HIGH impact)
+- June 2: OpenAI launches Codex Sites — AI deploys full apps (HIGH impact)
+- June 4: Gartner publishes 6 Steps to Manage Agent Sprawl (HIGH impact)
+- June 5: MCP 2026 roadmap blog published — stateless HTTP, OAuth, Tasks extension (MEDIUM impact)
+- June 7: Dev.to MCP Complete Guide reaches #1 trending (MEDIUM impact)
+
+Recommended Content Plan:
+Priority 1: Agent Sprawl Governance Post → LinkedIn, r/devops, r/ExperiencedDevs (Riding Microsoft Build + Gartner momentum)
+Priority 2: MCP Integration Tutorial → Dev.to, r/ClaudeAI, Anthropic Discord (MCP content demand at all-time high)
+Priority 3: Context Drift Stats Post → r/MachineLearning, Hacker News, r/programming (65% failure stat is shareable)
+Priority 4: Multi-Agent Consistency Demo → r/ChatGPTCoding, r/cursor, Product Hunt (Everyone has multi-agent, nobody has consistency)
+Priority 5: Self-Hosted Knowledge Trees Guide → r/selfhosted, r/LocalLLaMA, Dev.to (Privacy-first angle resonates)
+
+MONTHLY REPORT (May 2026)
+==========================
+
+Emerging & Breakout Topics:
+- Agent Sprawl: 45→95 heat (+111% growth) — BREAKOUT
+- MCP Ecosystem: 70→92 heat (+31% growth) — ACCELERATING
+- Context Engineering: 50→88 heat (+76% growth) — BREAKOUT
+- AI Tool Consolidation: 40→72 heat (+80% growth) — EMERGING
+- Delegation Paradigm: 65→90 heat (+38% growth) — ACCELERATING
+
+Declining Topics (AVOID posting about these):
+- "Will AI Replace Developers?": 60→25 heat (-58%) — FADING
+- "Prompt Engineering Tips": 55→35 heat (-36%) — DECLINING
+- "RAG for Code": 50→38 heat (-24%) — DECLINING
+
+Platform Performance:
+- LinkedIn: Best topic "Agent Sprawl", very high engagement, trending UP
+- r/ClaudeAI: Best topic "MCP Integrations", very high engagement, trending UP
+- Hacker News: Best topic "Open-Source Agents", high engagement, STABLE
+- Dev.to: Best topic "MCP Tutorials", high engagement, trending UP
+- r/vibecoding: Best topic "Agent Consistency", medium engagement, trending UP
+- Product Hunt: Best topic "AI Coding Agents", high engagement, STABLE

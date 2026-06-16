@@ -47,7 +47,8 @@ def ingest(source_path: str):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage: python ingest.py <file_or_directory_path>")
+    source = sys.argv[1] if len(sys.argv) > 1 else config.KNOWLEDGE_DIR
+    if not os.path.exists(source):
+        print(f"Path not found: {source}")
         sys.exit(1)
-    ingest(sys.argv[1])
+    ingest(source)

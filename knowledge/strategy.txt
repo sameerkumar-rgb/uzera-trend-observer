@@ -1,0 +1,101 @@
+UZERA CONTENT DISCOVERY - POSTING STRATEGY & RULES
+====================================================
+
+ABOUT UZERA
+-----------
+Uzera is a shared knowledge layer for AI coding agents. It provides a Knowledge Tree that stores codebase architecture decisions, coding patterns, and conventions in a structured format that AI agents can query before writing code.
+
+Core problem: Context drift. When teams use multiple AI coding agents (Claude Code, Cursor, GitHub Copilot), each agent starts with zero context, leading to inconsistent code, duplicated patterns, and architectural violations.
+
+Key features:
+- Knowledge Trees: Structured, versioned, queryable knowledge (not RAG, not embeddings)
+- MCP Integration: Native Model Context Protocol support for all compatible agents
+- Hash-chained audit trails: Track what each agent did and why
+- BYOK (Bring Your Own Key): No code leaves your environment
+- Multi-deployment: Cloud-hosted, self-hosted, or hybrid
+
+POSTING RULES (Non-Negotiable)
+-------------------------------
+1. Read the community rules first. Every subreddit, Discord, and Slack has its own self-promotion policy. Getting banned on launch day is worse than not posting at all.
+2. Do not post the same text everywhere. Rewrite for each community. Reddit hates marketing speak. HN wants technical depth. Dev.to wants tutorials. Discord wants short demos.
+3. Lead with the problem, not the product. "How do you keep AI agents consistent?" works better than "Check out Uzera!" in every community.
+4. Respond to every comment within 2 hours. Non-negotiable on launch day. Communities reward engaged founders.
+5. Track everything with UTM parameters. Every link should have a unique utm_source.
+6. Seed before you sell. Post the "problem" question in 3-5 communities at least one week before launch.
+
+LAUNCH SCHEDULE
+---------------
+Phase 1: PRE-LAUNCH (1+ week before)
+- Seed questions in communities
+- Dev.to #discuss: "How does your team keep AI coding agents consistent?"
+- Hacker News Ask HN: "How do you keep multiple AI coding agents consistent on one codebase?"
+- Build familiarity in target communities
+
+Phase 2: LAUNCH DAY
+- Reddit Tier 1: r/programming, r/devops, r/ExperiencedDevs, r/ChatGPTCoding, r/ClaudeAI, r/cursor
+- Dev.to #showdev launch post
+- Hacker News Show HN
+- Discord: Anthropic/Claude, Cursor Community
+- Product Hunt submission
+- Indie Hackers Show IH
+- LinkedIn announcement
+- X/Twitter thread
+- All links with UTM parameters
+
+Phase 3: WEEK 1
+- Reddit Tier 2: r/webdev, r/SideProject, r/selfhosted, r/MachineLearning, r/LocalLLaMA, r/softwarearchitecture
+- Dev.to tutorials and deeper content
+- Hashnode blog posts
+- Discord: Programmer's Hangout, Python Discord
+- Slack: DevOps Chat, CTO Craft
+
+Phase 4: WEEK 2+
+- Reddit Tier 3: r/vibecoding, r/learnprogramming, r/startups, r/SaaS, language-specific subreddits
+- Niche communities and guest posts
+- Hacker Noon, Medium via publications
+- Ongoing presence and engagement
+
+BEST POSTING TIMES BY PLATFORM
+-------------------------------
+Reddit: Tue-Thu, 8-10 AM EST. Avoid weekends.
+Hacker News: Tue-Thu, 8-11 AM EST. Respond to every comment.
+Dev.to: Mon-Wed, 7-9 AM UTC. Early week = weekly digest feature.
+Product Hunt: Tue-Thu, 12:01 AM PST. Launch at midnight for full voting day.
+LinkedIn: Tue-Thu, 8-10 AM local. First 60 min of engagement = reach.
+Discord: Any day, 10 AM - 2 PM EST. Activity peaks around lunch.
+Hashnode: Mon-Wed, Morning UTC. Own blog for SEO.
+X/Twitter: Tue-Thu, 9-11 AM EST. Threads > single tweets 3x.
+Indie Hackers: Mon-Wed, 9 AM EST. Share real numbers.
+GitHub: Mon-Fri, 10 AM - 3 PM UTC. README quality = star velocity.
+
+UTM LINK TEMPLATES
+------------------
+Base URL: https://uzera.com/
+Format: https://uzera.com/?utm_source={source}&utm_medium=community&utm_campaign=launch
+
+Pre-configured sources:
+- reddit_programming, devto_showdev, hackernews, producthunt
+- indiehackers, discord_claude, discord_cursor
+- linkedin, twitter, hashnode, medium, lobsters
+
+CONTENT TONE BY PLATFORM
+--------------------------
+Reddit: Technical, honest, no marketing speak. Lead with problem. "We built X because Y was broken."
+Hacker News: Deep technical. Show architecture. No hype. Respond to criticism thoughtfully.
+Dev.to: Tutorial format. Step-by-step. Screenshots. Code snippets.
+Discord: Short demo. GIF or video. Quick value demonstration.
+LinkedIn: Professional narrative. "Why we built this" story. Tag industry leaders.
+Product Hunt: Strong tagline. 5 screenshots. 2-min video. Maker comment with transparency.
+Indie Hackers: Revenue transparency. Real metrics. Build-in-public story.
+X/Twitter: Thread format. Hook → Problem → Solution → CTA. Tag relevant accounts.
+
+HIGH-ENGAGEMENT CONTENT IDEAS (Ranked by Impact)
+--------------------------------------------------
+1. "Connect Uzera's Knowledge Tree to Claude Code + Cursor via MCP in 5 Minutes" — Tutorial, VERY HIGH engagement
+2. "Multi-agent coding is now table stakes. Multi-agent consistency is the unsolved problem." — Reddit Post, VERY HIGH engagement
+3. "Show HN: We solved the 65% problem — structured Knowledge Trees for coding agent context" — HN Launch, VERY HIGH engagement
+4. "Your AI agents are smart. But they don't talk to each other. Uzera fixes that." — Product Hunt, VERY HIGH engagement
+5. "Agent sprawl is the microservices crisis of 2026. Here's the missing governance layer." — LinkedIn, HIGH engagement
+6. "How do you govern 4+ AI coding agents on one codebase?" — Reddit Thread, HIGH engagement
+7. "Self-hosted Knowledge Trees for local coding agents" — Reddit/Dev.to, HIGH engagement
+8. "How we cut AI coding token usage by 40% with one change" — Indie Hackers, HIGH engagement
