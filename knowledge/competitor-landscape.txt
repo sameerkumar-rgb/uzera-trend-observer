@@ -1,0 +1,74 @@
+UZERA CONTENT DISCOVERY - COMPETITOR LANDSCAPE (June 2026)
+============================================================
+
+DIRECT COMPETITORS (Knowledge/Context Layer for AI Agents)
+-----------------------------------------------------------
+No direct competitor to Uzera was found in web searches as of June 2026. The "knowledge layer for AI coding agents" category appears to be either very new or Uzera is a first mover.
+
+The closest alternatives developers currently use:
+1. CLAUDE.md files — flat markdown, Claude Code only, doesn't scale
+2. .cursorrules files — Cursor only, not portable
+3. AGENTS.md — emerging standard, still flat file
+4. Manual prompt engineering — not persistent, not shared
+5. RAG/embeddings systems — generic, not structured for coding decisions
+
+UZERA'S UNIQUE POSITIONING
+----------------------------
+- Only structured, queryable knowledge layer purpose-built for coding agents
+- Agent-agnostic via MCP (works with Claude Code, Cursor, Copilot, OpenCode, etc.)
+- Not RAG, not embeddings — deterministic Knowledge Trees
+- Hash-chained audit trails (compliance-ready)
+- BYOK / self-hosted option (privacy-first)
+- Version-controlled knowledge (reviewable via PRs)
+
+INDIRECT COMPETITORS (Adjacent Solutions)
+------------------------------------------
+
+AI Coding Agents (solve code generation, not knowledge sharing):
+- Claude Code ($20-200/mo) — terminal-native, strongest reasoning
+- Cursor ($20/mo) — AI-native IDE, best daily driver, 400K+ subscribers
+- GitHub Copilot ($10/mo) — volume leader, 4.7M subscribers
+- Windsurf — budget alternative
+- OpenCode — open-source, 167K GitHub stars
+- Devin — autonomous agent
+- Amazon Q Developer — AWS-integrated
+- Codex (OpenAI) — can deploy full apps
+
+Enterprise Agent Management Platforms (manage agents, not knowledge):
+- Databricks Unity AI Gateway — agent governance
+- Microsoft Agent 365 — enterprise agent management
+- Google Cloud agent management tools
+- Kore.ai — AI agent management platform
+
+Context/Memory Solutions (generic, not coding-specific):
+- LangChain memory modules
+- LlamaIndex knowledge graphs
+- Mem0 — memory layer for AI
+- Various RAG frameworks (ChromaDB, Pinecone, Weaviate)
+
+COMPETITIVE ADVANTAGES TO HIGHLIGHT IN CONTENT
+------------------------------------------------
+1. vs. CLAUDE.md / .cursorrules: "These don't scale. Knowledge Trees are the evolution."
+2. vs. RAG/embeddings: "Deterministic > probabilistic for architecture decisions."
+3. vs. Enterprise platforms: "They manage agents. We manage what agents know."
+4. vs. Generic memory: "Purpose-built for coding decisions, not generic chat memory."
+5. vs. Manual prompting: "Persistent, shared, versioned, auditable."
+
+MARKET TIMING
+--------------
+- 95% of devs using AI tools weekly = massive TAM
+- Multi-agent is table stakes (Feb 2026) = consistency is the new problem
+- Agent sprawl crisis validated by Gartner = governance demand
+- 150,000 agents per Fortune 500 by 2028 = infrastructure need
+- Only 13% governance-ready = massive market gap
+- "RAG for Code" is DECLINING (-24%) = Uzera's "not RAG" positioning is correct
+- Context engineering replacing prompt engineering = validates Knowledge Trees
+
+CONTENT ANGLES BY COMPETITOR
+------------------------------
+When Claude Code is discussed: "Give Claude Code persistent memory with Knowledge Trees via MCP"
+When Cursor is discussed: "Share context across Cursor and other agents with one integration"
+When Copilot is discussed: "Make Copilot aware of your architecture decisions"
+When agent sprawl is discussed: "One Knowledge Tree = governance for all your agents"
+When .cursorrules limits are discussed: "Knowledge Trees scale where flat files can't"
+When cost is discussed: "Reduce wasted tokens by giving agents the right context upfront"
