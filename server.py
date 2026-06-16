@@ -72,35 +72,41 @@ def status():
 
 @app.route("/api/validate/reddit")
 def validate_reddit():
+    import xml.etree.ElementTree as ET
     query = request.args.get("q", "AI coding agent")
     sub = request.args.get("sub", "programming")
     try:
-        url = f"https://www.reddit.com/r/{sub}/search.json?q={urllib.parse.quote(query)}&sort=hot&t=week&limit=10"
-        req = urllib.request.Request(url, headers={"User-Agent": "UzeraRAG/1.0"})
+        url = f"https://www.reddit.com/r/{sub}/search.rss?q={urllib.parse.quote(query)}&sort=hot&t=week&limit=10"
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        })
         with urllib.request.urlopen(req, timeout=10) as resp:
-            data = json.loads(resp.read())
-        posts = data.get("data", {}).get("children", [])
+            root = ET.fromstring(resp.read())
+        ns = {"atom": "http://www.w3.org/2005/Atom"}
+        entries = root.findall("atom:entry", ns)
         results = []
-        for p in posts:
-            d = p.get("data", {})
+        for entry in entries:
+            title = entry.find("atom:title", ns)
+            link = entry.find("atom:link", ns)
+            author = entry.find("atom:author/atom:name", ns)
             results.append({
-                "title": d.get("title"),
-                "score": d.get("score", 0),
-                "comments": d.get("num_comments", 0),
-                "url": f"https://reddit.com{d.get('permalink', '')}",
-                "subreddit": d.get("subreddit_name_prefixed"),
+                "title": title.text if title is not None else "",
+                "score": 0,
+                "comments": 0,
+                "url": link.get("href", "") if link is not None else "",
+                "subreddit": f"r/{sub}",
+                "author": author.text if author is not None else "",
             })
-        total_score = sum(r["score"] for r in results)
-        total_comments = sum(r["comments"] for r in results)
         return jsonify({
             "platform": "reddit",
             "query": query,
             "subreddit": sub,
             "post_count": len(results),
-            "total_score": total_score,
-            "total_comments": total_comments,
-            "avg_score": round(total_score / len(results)) if results else 0,
+            "total_score": 0,
+            "total_comments": 0,
+            "avg_score": 0,
             "posts": results[:5],
+            "note": "Scores unavailable via RSS feed — post titles and links are live",
         })
     except Exception as e:
         return jsonify({"error": str(e)}), 500
@@ -142,7 +148,11 @@ def validate_devto():
     tag = request.args.get("tag", "ai")
     try:
         url = f"https://dev.to/api/articles?tag={urllib.parse.quote(tag)}&top=7&per_page=10"
-        with urllib.request.urlopen(url, timeout=10) as resp:
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Accept": "application/json",
+        })
+        with urllib.request.urlopen(req, timeout=10) as resp:
             articles = json.loads(resp.read())
         results = []
         for a in articles:

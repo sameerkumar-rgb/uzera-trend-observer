@@ -357,10 +357,11 @@
 
       renderPlatformCard("redditCard", "Reddit", "ri-reddit-fill", reddit, d => `
         <div class="stat-row"><span>Posts found</span><span class="stat-val">${d.post_count}</span></div>
+        ${d.note ? `<div style="font-size:11px;color:var(--text-muted);margin:6px 0;font-style:italic">${escapeHtml(d.note)}</div>` : `
         <div class="stat-row"><span>Total score</span><span class="stat-val">${d.total_score?.toLocaleString()}</span></div>
         <div class="stat-row"><span>Total comments</span><span class="stat-val">${d.total_comments?.toLocaleString()}</span></div>
-        <div class="stat-row"><span>Avg score</span><span class="stat-val">${d.avg_score}</span></div>
-        <div class="top-items">${(d.posts || []).map(p => `<div class="top-item"><a href="${p.url}" target="_blank">${escapeHtml(p.title || '')}</a><br>${p.score} pts · ${p.comments} comments</div>`).join("")}</div>
+        <div class="stat-row"><span>Avg score</span><span class="stat-val">${d.avg_score}</span></div>`}
+        <div class="top-items">${(d.posts || []).map(p => `<div class="top-item"><a href="${p.url}" target="_blank">${escapeHtml(p.title || '')}</a>${p.author ? `<br><small>by ${escapeHtml(p.author)}</small>` : ''}${p.score ? `<br>${p.score} pts · ${p.comments} comments` : ''}</div>`).join("")}</div>
       `);
 
       renderPlatformCard("hnCard", "Hacker News", "ri-newspaper-fill", hn, d => `
