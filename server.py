@@ -16,6 +16,15 @@ app = Flask(__name__, static_folder=web_folder, static_url_path="")
 CORS(app)
 
 
+# Auto-ingest on Vercel cold start (filesystem is ephemeral /tmp)
+if IS_VERCEL and not os.path.exists(config.CHROMA_PERSIST_DIR) and config.OPENAI_API_KEY:
+    try:
+        from ingest import ingest
+        ingest(config.KNOWLEDGE_DIR)
+    except Exception:
+        pass
+
+
 # ===================== RAG ENDPOINTS =====================
 
 @app.route("/")
@@ -36,6 +45,11 @@ def set_api_key():
 
 @app.route("/api/ask", methods=["POST"])
 def ask_question():
+    # Auto-ingest if DB missing (e.g. key was set after cold start)
+    if not os.path.exists(config.CHROMA_PERSIST_DIR) and config.OPENAI_API_KEY:
+        from ingest import ingest
+        ingest(config.KNOWLEDGE_DIR)
+
     data = request.get_json()
     question = data.get("question", "").strip()
     if not question:
