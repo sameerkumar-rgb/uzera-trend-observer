@@ -2,8 +2,8 @@
 
 from langchain_openai import OpenAIEmbeddings, ChatOpenAI
 from langchain_community.vectorstores import Chroma
-from langchain.chains import RetrievalQA
-from langchain.prompts import PromptTemplate
+from langchain.chains.retrieval_qa.base import RetrievalQA
+from langchain_core.prompts import PromptTemplate
 import config
 
 PROMPT_TEMPLATE = """You are Uzera's Content Discovery Assistant. You help with launch strategy,
