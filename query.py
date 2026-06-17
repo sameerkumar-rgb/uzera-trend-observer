@@ -2,8 +2,6 @@
 
 from langchain_openai import OpenAIEmbeddings, ChatOpenAI
 from langchain_community.vectorstores import Chroma
-from langchain.chains.retrieval_qa.base import RetrievalQA
-from langchain_core.prompts import PromptTemplate
 import config
 
 PROMPT_TEMPLATE = """You are Uzera's Content Discovery Assistant. You help with launch strategy,
@@ -34,41 +32,28 @@ def get_vectorstore():
     )
 
 
-def get_qa_chain():
+def ask(question: str) -> dict:
     vectorstore = get_vectorstore()
-    retriever = vectorstore.as_retriever(search_kwargs={"k": config.TOP_K})
+    docs = vectorstore.similarity_search(question, k=config.TOP_K)
+
+    context = "\n\n".join(doc.page_content for doc in docs)
+    prompt = PROMPT_TEMPLATE.format(context=context, question=question)
 
     llm = ChatOpenAI(
         model=config.LLM_MODEL,
         openai_api_key=config.OPENAI_API_KEY,
         temperature=0,
     )
+    response = llm.invoke(prompt)
 
-    prompt = PromptTemplate(
-        template=PROMPT_TEMPLATE,
-        input_variables=["context", "question"],
-    )
-
-    return RetrievalQA.from_chain_type(
-        llm=llm,
-        chain_type="stuff",
-        retriever=retriever,
-        chain_type_kwargs={"prompt": prompt},
-        return_source_documents=True,
-    )
-
-
-def ask(question: str) -> dict:
-    chain = get_qa_chain()
-    result = chain.invoke({"query": question})
     return {
-        "answer": result["result"],
+        "answer": response.content,
         "sources": [
             {
                 "content": doc.page_content[:200],
                 "metadata": doc.metadata,
             }
-            for doc in result.get("source_documents", [])
+            for doc in docs
         ],
     }
 
