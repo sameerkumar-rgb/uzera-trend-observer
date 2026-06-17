@@ -14,8 +14,5 @@
     { "src": "/api/(.*)", "dest": "api/index.py" },
     { "src": "/widget.js", "dest": "web/widget.js" },
     { "src": "/(.*)", "dest": "web/$1" }
-  ],
-  "env": {
-    "OPENAI_API_KEY": "@openai-api-key"
-  }
+  ]
 }

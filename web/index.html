@@ -43,6 +43,21 @@
     }
     .btn-reindex:hover { background: var(--accent); border-color: var(--accent); }
 
+    .api-key-input {
+      width: 100%; padding: 8px 10px; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 6px; color: var(--text); font-size: 12px; font-family: 'JetBrains Mono', monospace; outline: none;
+    }
+    .api-key-input:focus { border-color: var(--accent); }
+    .api-key-input::placeholder { color: var(--text-muted); }
+    .btn-save-key {
+      margin-top: 8px; padding: 8px 14px; background: var(--green); border: none;
+      color: white; border-radius: 6px; cursor: pointer; font-size: 12px; width: 100%;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-save-key:hover { opacity: 0.9; }
+    .btn-save-key:disabled { opacity: 0.5; cursor: not-allowed; }
+    .key-msg { font-size: 11px; margin-top: 6px; }
+
     .sidebar-footer { margin-top: auto; font-size: 11px; color: var(--text-muted); }
 
     /* Main */
@@ -148,6 +163,13 @@
       </div>
 
       <div class="sidebar-section">
+        <h3>API Key</h3>
+        <input type="password" class="api-key-input" id="apiKeyInput" placeholder="sk-... (OpenAI API Key)">
+        <button class="btn-save-key" id="saveKeyBtn" onclick="saveApiKey()"><i class="ri-key-2-line"></i> Save API Key</button>
+        <div class="key-msg" id="keyMsg"></div>
+      </div>
+
+      <div class="sidebar-section">
         <h3>Knowledge Base</h3>
         <div id="kbFiles">Loading...</div>
         <button class="btn-reindex" onclick="reindex()"><i class="ri-refresh-line"></i> Re-index Knowledge</button>
@@ -250,6 +272,48 @@
         btn.innerHTML = '<i class="ri-error-warning-line"></i> Error';
         btn.disabled = false;
       }
+    }
+
+    // ===================== API KEY =====================
+    async function saveApiKey() {
+      const input = document.getElementById("apiKeyInput");
+      const msg = document.getElementById("keyMsg");
+      const btn = document.getElementById("saveKeyBtn");
+      const key = input.value.trim();
+
+      if (!key) {
+        msg.style.color = "var(--red)";
+        msg.textContent = "Please enter an API key";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="ri-loader-4-line"></i> Saving...';
+      msg.textContent = "";
+
+      try {
+        const resp = await fetch(API + "/api/set-key", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ key }),
+        });
+        const data = await resp.json();
+        if (data.error) {
+          msg.style.color = "var(--red)";
+          msg.textContent = data.error;
+        } else {
+          msg.style.color = "var(--green)";
+          msg.textContent = "API key saved successfully!";
+          input.value = "";
+          loadStatus();
+          setTimeout(() => { msg.textContent = ""; }, 3000);
+        }
+      } catch (e) {
+        msg.style.color = "var(--red)";
+        msg.textContent = "Failed to connect to server";
+      }
+      btn.disabled = false;
+      btn.innerHTML = '<i class="ri-key-2-line"></i> Save API Key';
     }
 
     // ===================== CHAT =====================

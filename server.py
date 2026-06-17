@@ -23,6 +23,17 @@ def index():
     return send_from_directory("web", "index.html")
 
 
+@app.route("/api/set-key", methods=["POST"])
+def set_api_key():
+    data = request.get_json()
+    key = data.get("key", "").strip()
+    if not key:
+        return jsonify({"error": "No API key provided"}), 400
+    os.environ["OPENAI_API_KEY"] = key
+    config.OPENAI_API_KEY = key
+    return jsonify({"status": "ok", "message": "API key updated"})
+
+
 @app.route("/api/ask", methods=["POST"])
 def ask_question():
     data = request.get_json()
