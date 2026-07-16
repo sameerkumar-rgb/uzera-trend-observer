@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+chroma_db/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+sample.txt
+.vercel

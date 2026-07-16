@@ -1,0 +1,68 @@
+UZERA CONTENT DISCOVERY - MARKET DATA & STATISTICS (June 2026)
+===============================================================
+Sources: Gartner, Pragmatic Engineer, various industry reports
+
+AI CODING AGENT MARKET SIZE
+----------------------------
+- Agentic AI market: $7.6B (2025) → $10.8B (2026 projected)
+- Enterprise AI coding agents market: ~$9.8B-$11.0B annualized (April 2026)
+- US AI coding market: $1.66B opportunity in 2026
+- Specialized coding agent segment CAGR: 52.1% (2026-2034)
+
+DEVELOPER ADOPTION STATISTICS
+------------------------------
+- 95% of developers use AI tools at least weekly
+- 84% of developers now use or plan to use AI coding tools
+- 75% use AI for half or more of their work
+- 56% report doing 70%+ of their engineering work with AI
+- 51% daily-user rate for AI coding tools
+- Only 29% of developers trust AI output without manual review
+- Average time saved: 3.6 hours per developer per week
+- Average AI tool spend: $150/month per developer
+- Gartner predicts: by 2028, 75% of software developers will use AI coding agents (up from <10% in 2023)
+
+MARKET SHARE & TOOL POPULARITY
+-------------------------------
+Claude Code:
+- Launched May 2025, jumped to #1 most-used AI coding tool by Feb 2026
+- 46% "most loved" rating among developers
+- 226 Reddit mentions (leading)
+- Terminal-native agent, $20/mo (up to $200/mo for heavy usage)
+- 1 million token context window
+- Powered by Claude Opus (strongest reasoning model for code)
+
+Cursor:
+- AI-native IDE (VS Code fork), $20/mo
+- 400,000+ paying subscribers
+- $9 billion valuation by early 2026
+- 19% "most loved" rating
+- 219 Reddit mentions
+- 128K-200K token context window
+- Best daily driver for workflow integration
+- $500M+ annual recurring revenue
+
+GitHub Copilot:
+- Multi-IDE extension, $10/mo (best value for basic assistance)
+- 4.7 million paid subscribers, 75% YoY growth
+- Generates 46% of all code in repos where it's installed
+- 9% "most loved" rating
+- Volume leader but lower satisfaction
+
+Other Notable Tools:
+- Windsurf: Budget alternative, combined with Copilot = $30/mo vs Cursor's $40/mo
+- OpenCode: 167K GitHub stars, MIT-licensed, terminal-native, 75+ LLM providers
+- Devin: Autonomous coding agent
+- Codex (OpenAI): Codex Sites launched — AI deploys full apps
+- Amazon Q Developer: AWS-integrated AI coding assistant
+
+COMMON USAGE PATTERN
+---------------------
+Many experienced developers in 2026 use Cursor + Claude Code together:
+- Cursor for daily coding and tab completions
+- Claude Code for complex refactoring, codebase-wide changes, and agentic tasks
+This combination covers quick edits to autonomous multi-file work.
+
+KEY INSIGHT FOR UZERA
+---------------------
+"For business use, the model is the least important variable. What matters is the system around the model. A well-designed AI agent that routes queries, pulls from your knowledge base, and escalates to humans at the right moment will outperform a raw frontier model every time."
+This directly validates Uzera's positioning as the knowledge layer AROUND the model.
