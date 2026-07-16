@@ -1,0 +1,62 @@
+UZERA CONTENT DISCOVERY - AGENT SPRAWL & GOVERNANCE (June 2026)
+================================================================
+Sources: Gartner, Microsoft Build, Databricks, IBM
+
+GARTNER ON AGENT SPRAWL
+-------------------------
+- By 2028, average Fortune 500 enterprise will have 150,000+ AI agents in use (up from <15 in 2025)
+- Only 13% of organizations believe they have the right AI agent governance in place
+- By 2027, 40% of enterprises will demote or decommission autonomous AI agents due to governance gaps found only after production incidents
+- Gartner published "6 Steps to Manage AI Agent Sprawl" (April 28, 2026)
+- Uniform governance across all agents leads to FAILURE — governance must be tiered by autonomy level and scope
+- 40% of enterprise apps will feature task-specific AI agents by 2026 (up from <5% in 2025)
+
+GARTNER'S 6 STEPS TO MANAGE AGENT SPRAWL
+------------------------------------------
+1. Establish agent governance and policies — clear rules for when/how agents are built, who can create/share them, what connectors are permitted
+2. Build centralized agent inventory
+3. Balance governance vs. agility — find sweet spot between control and innovation
+4. Tier governance by agent autonomy level
+5. Monitor and observe agent behavior
+6. Plan for decommissioning
+
+2026 GARTNER HYPE CYCLE FOR AGENTIC AI
+----------------------------------------
+Key signal: emergence of governance, security, and cost-focused profiles alongside core agentic AI technologies. This validates the need for tools like Uzera that provide governance layers.
+
+ENTERPRISE AI AGENT MANAGEMENT PLATFORMS (EMERGING CATEGORY)
+-------------------------------------------------------------
+Industry analysts identify "AI Agent Management Platforms" as the emerging solution — a centralized control plane for governance, security, observability, and operational oversight across agent estates.
+
+Key players entering this space:
+- Databricks: Unity AI Gateway for governing coding agent sprawl
+- Microsoft: Agent 365 generally available (May 2026), agent security featured at Build 2026
+- Google Cloud: AI Agent Trends 2026 report
+- IBM: AI governance focus for 2026
+- Every major cloud provider building agent management layers
+
+UZERA'S POSITIONING OPPORTUNITY
+---------------------------------
+Enterprise platforms manage agents (the "how"). Uzera manages what agents KNOW (the "what").
+This is complementary positioning — integrate with platforms, own the knowledge layer.
+
+Key talking points:
+- "You can't govern what you can't see" — Uzera's audit trails make agent decisions visible
+- 150,000 agents per Fortune 500 company = massive need for shared knowledge
+- Only 13% feel governance-ready = huge market gap
+- Hash-chained audit trails = compliance-ready from day one
+- Tiered governance aligns with Uzera's tier system for communities
+
+CONTEXT DRIFT — THE ROOT CAUSE
+--------------------------------
+- 65% of enterprise AI agent failures stem from context drift, NOT model capability (Zylos AI research)
+- By 2028, 60% of agentic analytics projects relying solely on MCP will fail due to absence of a consistent context layer
+- Context drift is "technically valid but semantically wrong" — data quality monitoring won't catch it
+- Context engineering is replacing prompt engineering as the key discipline in 2026
+
+Context engineering = architecting the entire information environment for AI agents:
+- Not just the prompt, but memory, tools, retrieval, and state
+- Treating the model's input as a dynamic, multi-layered system
+- Production teams using hierarchical memory: "hot layer" (last 10 turns verbatim) + "warm layer" (turns 11-40 as rolling summary)
+
+UZERA ANGLE: Knowledge Trees are the structural solution to context drift — deterministic, versioned, auditable knowledge that every agent reads before acting.

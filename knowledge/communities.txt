@@ -1,0 +1,254 @@
+UZERA CONTENT DISCOVERY - COMMUNITY DATABASE
+=============================================
+
+REDDIT TIER 1 COMMUNITIES (Launch Day Priority)
+------------------------------------------------
+
+r/programming - 6.8M members
+Platform: Reddit | Tier: 1 | Schedule: Launch Day
+URL: https://www.reddit.com/r/programming/
+Why: Largest general programming community. Engineers discover tools here.
+Post Angle: Show r/programming: We built a shared knowledge layer for AI coding agents
+Best Time to Post: Tue-Thu, 8-10 AM EST. Avoid weekends. Monday mornings are competitive.
+
+r/devops - 350K+ members
+Platform: Reddit | Tier: 1 | Schedule: Launch Day
+URL: https://www.reddit.com/r/devops/
+Why: DevOps engineers care about consistency, audit trails, compliance.
+Post Angle: How we keep AI coding agents consistent across a team — focus on observability and audit trails
+Best Time to Post: Tue-Thu, 8-10 AM EST.
+
+r/ExperiencedDevs - 200K+ members
+Platform: Reddit | Tier: 1 | Schedule: Launch Day
+URL: https://www.reddit.com/r/ExperiencedDevs/
+Why: Senior engineers who feel the pain of agent context drift daily.
+Post Angle: The real cost of running multiple AI coding agents with no shared context
+Best Time to Post: Tue-Thu, 8-10 AM EST.
+
+r/ChatGPTCoding - 300K+ members
+Platform: Reddit | Tier: 1 | Schedule: Launch Day
+URL: https://www.reddit.com/r/ChatGPTCoding/
+Why: Developers actively using AI for code. They already know the problem.
+Post Angle: We built a tool that gives AI coding agents persistent memory of your codebase
+Best Time to Post: Tue-Thu, 8-10 AM EST.
+
+r/ClaudeAI - 200K+ members
+Platform: Reddit | Tier: 1 | Schedule: Launch Day
+URL: https://www.reddit.com/r/ClaudeAI/
+Why: Claude Code users. Direct target audience for MCP integration.
+Post Angle: Built a Knowledge Tree that Claude Code can query via MCP before writing code
+Best Time to Post: Tue-Thu, 8-10 AM EST.
+
+r/cursor - 100K+ members
+Platform: Reddit | Tier: 1 | Schedule: Launch Day
+URL: https://www.reddit.com/r/cursor/
+Why: Cursor users who want better context management.
+Post Angle: Sharing codebase knowledge across Cursor and other agents with one integration
+Best Time to Post: Tue-Thu, 8-10 AM EST.
+
+REDDIT TIER 2 COMMUNITIES (Week 1)
+-----------------------------------
+
+r/webdev - 3.1M members
+Platform: Reddit | Tier: 2 | Schedule: Week 1
+Why: Web developers using AI tools daily. Large reach.
+Post Angle: How we stopped our AI agents from generating conflicting frontend patterns
+
+r/SideProject - 200K+ members
+Platform: Reddit | Tier: 2 | Schedule: Week 1
+Why: Builders sharing what they made. Supportive community.
+Post Angle: I built a knowledge layer for AI coding agents. Here's the architecture.
+
+r/selfhosted - 400K+ members
+Platform: Reddit | Tier: 2 | Schedule: Week 1
+Why: Engineers who want control. BYOK and local-first angle.
+Post Angle: Self-hosted knowledge layer for AI coding agents, no code leaves your environment
+
+r/MachineLearning - 3M+ members
+Platform: Reddit | Tier: 2 | Schedule: Week 1
+Why: ML researchers. Appreciates 'not RAG, not embeddings' positioning.
+Post Angle: Why we built structured Knowledge Trees instead of embeddings for coding agent context
+
+r/LocalLLaMA - 500K+ members
+Platform: Reddit | Tier: 2 | Schedule: Week 1
+Why: Technical users running local models. Understand context problems.
+Post Angle: Giving local coding agents shared knowledge of your codebase architecture
+
+r/softwarearchitecture - 50K+ members
+Platform: Reddit | Tier: 2 | Schedule: Week 1
+Why: Architects who care about consistency and standards.
+Post Angle: Enforcing architecture decisions across AI coding agents automatically
+
+REDDIT TIER 3 COMMUNITIES (Week 2+)
+------------------------------------
+
+r/vibecoding - 50K+ members
+Why: Developers coding with AI tools. Growing fast.
+Post Angle: Vibe coding is great until your agents start contradicting each other
+
+r/learnprogramming - 4.5M members
+Why: New developers using AI tools heavily.
+Post Angle: How to keep your AI coding agents consistent as a beginner
+
+r/startups - 1.2M members
+Why: Startup founders evaluating dev tools.
+Post Angle: We built the missing piece for teams using AI coding agents
+
+r/SaaS - 100K+ members
+Why: SaaS builders who understand dev tools value.
+Post Angle: Launched our dev tool SaaS: a knowledge layer for AI coding agents
+
+r/opensource - 100K+ members
+Why: Only post if there is an open source angle.
+
+r/csharp, r/golang, r/rust, r/typescript
+Why: Language-specific communities. Post with language-specific examples.
+Post Angle: How Uzera's Knowledge Tree handles [language]-specific patterns and conventions
+
+DEV.TO COMMUNITIES
+------------------
+
+#showdev (Tier 1, Launch Day): Developers sharing what they built. Tags: #showdev, #ai, #devops
+Post Angle: Show Dev: Uzera, a shared knowledge layer for AI coding agents
+Best Time to Post: Mon-Wed, 7-9 AM UTC. Early week posts get featured in weekly digest.
+
+#ai (Tier 1, Week 1): General AI content. High traffic.
+Post Angle: Why AI coding agents need shared memory (and how we built it)
+
+#discuss (Tier 1, Pre-Launch): Open-ended questions. Seed the problem pre-launch.
+Post Angle: How does your team keep AI coding agents consistent?
+
+#devops (Tier 2, Week 2): DevOps engineers. Audit trails resonate.
+Post Angle: Observability for AI coding agents: what did the AI do and why
+
+#productivity (Tier 2, Week 1): Developers looking for workflow improvements.
+Post Angle: How to stop AI agents from rediscovering your codebase every session
+
+#tutorial (Tier 2, Week 1): How-to content. Long-term search traffic.
+Post Angle: Set up a shared Knowledge Tree for Claude Code, Cursor, and Copilot in 5 minutes
+
+#webdev (Tier 2, Week 2): Web developers. Large following.
+Post Angle: Multi-agent coding without the mess: giving agents a shared playbook
+
+HASHNODE COMMUNITIES
+--------------------
+
+#developer-tools (Tier 2, Week 1): Developers evaluating new tools.
+Post Angle: Uzera: one Knowledge Tree, four AI coding agents, zero context drift
+Note: Publish on own Hashnode blog for SEO.
+Best Time to Post: Mon-Wed, Morning UTC.
+
+#ai (Tier 2, Week 1): AI builders and users.
+Post Angle: The architecture behind Uzera's Knowledge Tree
+
+#devops (Tier 2, Week 2): DevOps focused.
+Post Angle: Hash-chained audit trails for AI coding agents
+
+#web-development (Tier 2, Week 2): Web devs.
+Post Angle: How we keep Claude Code and Cursor aligned on the same codebase
+
+HACKER NEWS
+-----------
+
+Show HN (Tier 1, Launch Day):
+Post Angle: Show HN: Uzera, a shared knowledge layer for AI coding agents
+Notes: Post 8-10 AM EST, Tue-Thu. Get 3-5 early upvotes. Respond to every comment.
+Best Time to Post: Tue-Thu, 8-11 AM EST. Show HN posts do best Tue-Wed morning.
+
+Ask HN (Tier 1, Pre-Launch):
+Post Angle: Ask HN: How do you keep multiple AI coding agents consistent on one codebase?
+
+DISCORD COMMUNITIES
+-------------------
+
+Anthropic / Claude (Tier 1, Launch Day, 100K+ members):
+Post Angle: Share in project showcase. Show the MCP integration.
+Best Time to Post: 10 AM - 2 PM EST. Activity peaks around lunch.
+
+Cursor Community (Tier 1, Launch Day, 50K+ members):
+Post Angle: Share how Uzera feeds context to Cursor via MCP.
+
+The Programmer's Hangout (Tier 2, Week 1, 200K+ members):
+Post Angle: Share in #project-showcase or relevant channel.
+
+Python Discord (Tier 2, Week 1, 400K+ members):
+Post Angle: Share a Python-specific Knowledge Tree example.
+
+Reactiflux (Tier 3, Week 2, 200K+ members):
+Post Angle: Only post if you have a React/JS-specific example.
+
+SLACK COMMUNITIES
+-----------------
+
+DevOps Chat (Tier 2, Week 1):
+Post Angle: Share in #tools or #new-releases. Focus on audit trails and observability.
+
+CTO Craft (Tier 2, Week 1):
+Post Angle: Share in #tools-and-tech. Management angle: consistency, compliance, governance.
+
+Rands Leadership (Tier 3, Week 2):
+Post Angle: Focus on team-level benefits, not individual productivity.
+
+Write the Docs (Tier 3, Week 2):
+Post Angle: If Knowledge Tree relates to documentation.
+
+OTHER PLATFORMS
+---------------
+
+Product Hunt (Tier 1, Launch Day):
+Post Angle: Prepare tagline, 5 screenshots, 2-min video, maker comment. Get 10+ upvotes in first hour.
+Best Time to Post: Tue-Thu, 12:01 AM PST. Launch at midnight PST for full day of voting.
+
+Indie Hackers (Tier 1, Launch Day):
+Post Angle: Share revenue transparency, build story, or architecture decisions.
+Best Time to Post: Mon-Wed, 9 AM EST. Metrics and transparency resonate.
+
+LinkedIn (Tier 1, Launch Day):
+Post Angle: Cross-post the 'why we built this' story.
+Best Time to Post: Tue-Thu, 8-10 AM local. First 60 minutes of engagement determines reach.
+
+X / Twitter (Tier 1, Launch Day):
+Post Angle: Tag @AnthropicAI, @cursor_ai, @GitHubCopilot. Quote-tweet multi-agent discussions.
+Best Time to Post: Tue-Thu, 9-11 AM EST. Threads outperform single tweets 3x.
+
+Lobste.rs (Tier 2, Week 1): Invite-only HN alternative. Very high signal audience.
+Post Angle: Post the technical blog: How we built the Knowledge Tree.
+Note: Invite-only. Need access first.
+
+Hacker Noon (Tier 2, Week 2): Guest post. Strong SEO.
+Medium via publications (Tier 2, Week 2): Publish in Better Programming, Towards Data Science, or Level Up Coding.
+daily.dev (Tier 3, Week 2): Dev news aggregator. May auto-pick up blog posts.
+
+DISCORD (Additional)
+--------------------
+
+Midjourney / AI general servers (DC6, Low Priority):
+Broader AI audience. Lower conversion but high visibility. Only if you have time.
+
+X / TWITTER — STRONG PMF ACCOUNTS & COMMUNITIES
+=================================================
+These accounts have the strongest Product-Market Fit for Uzera. Their audiences already experience context drift and need shared memory across AI coding agents.
+
+X1: @claudeai (Official Claude account)
+Why PMF: Their audience IS your audience — Claude Code users hitting context limits daily.
+Strategy: Reply to threads about context management, quote-tweet with Uzera's angle.
+
+X2: @AnthropicAI (Anthropic official)
+Why PMF: Posts about Claude Code, MCP, agent autonomy. Reply threads are full of power users.
+Strategy: Engage in replies when they post about Claude Code or MCP features.
+
+X3: @cursor_ai / @CursorHQ (Cursor official)
+Why PMF: Their replies are filled with users asking for better context persistence.
+Strategy: Reply to feature request threads with how Uzera solves context sharing.
+
+X4: @MCP_Community (MCP ecosystem account)
+Why PMF: Highlights MCP projects. Uzera's MCP integration is a direct fit for a product highlight.
+Strategy: DM or tag them for a product highlight feature.
+
+X5: @bcherny (Boris Cherny, Creator of Claude Code)
+Why PMF: His threads attract the exact power users who need shared agent context.
+Strategy: Engage in replies to his Claude Code threads.
+
+X6: Claude Community Ambassadors (Anthropic's program for local AI builder communities)
+Why PMF: These ambassadors amplify tools in the Claude ecosystem.
+Strategy: Connect with ambassadors to get Uzera featured in local meetups and posts.

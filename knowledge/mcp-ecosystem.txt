@@ -1,0 +1,64 @@
+UZERA CONTENT DISCOVERY - MCP ECOSYSTEM DATA (June 2026)
+==========================================================
+Sources: Anthropic, Linux Foundation, Docker, various tech blogs
+
+MCP ADOPTION STATISTICS
+-------------------------
+- 97 million monthly SDK downloads (Python & TypeScript)
+- 10,000+ active public MCP servers indexed across registries
+- 41% of surveyed software organizations in limited or broad production with MCP
+- Community servers exist for: GitHub, Slack, PostgreSQL, Stripe, Figma, Docker, Kubernetes, and 200+ other tools
+- MCP donated to Linux Foundation's Agentic AI Foundation
+
+MCP PLATFORM SUPPORT (UNIVERSAL STANDARD)
+-------------------------------------------
+Native MCP support in all major AI platforms:
+- Claude (Anthropic) — native, first mover
+- ChatGPT (OpenAI) — added MCP support in Agents SDK and desktop app
+- Gemini (Google DeepMind) — integrated into Gemini ecosystem
+- GitHub Copilot (Microsoft) — MCP support added
+- Cursor — MCP support integrated
+
+MCP 2026 ROADMAP
+-----------------
+- Streamable HTTP becoming the preferred remote transport
+- OAuth 2.1 formalized as standard authentication for production servers
+- Stateless HTTP core architecture
+- MCP Apps for richer agent experiences
+- Tasks extension for long-running work
+- Enterprise observability focus
+
+MCP SERVER ECOSYSTEM TIERS
+----------------------------
+The catalog has grown from a single GitHub README into:
+1. Reference implementations (official, well-maintained)
+2. Vendor-operated remote servers (Stripe, Elastic, New Relic via Docker MCP Catalog)
+3. Long tail of community packages
+
+CONTEXT FILE LIMITATIONS (What MCP alone doesn't solve)
+--------------------------------------------------------
+CLAUDE.md files:
+- Markdown file with instructions/rules loaded at start of every Claude Code session
+- Lives in project root, read before every interaction
+- Limitation: Can grow unwieldy in large projects, hitting context limits
+- Token-expensive: large system instructions + full file contexts + multi-step processes
+
+.cursorrules files:
+- Cursor-specific configuration
+- Limitation: Don't work in Claude Code, Codex CLI, or other agents
+- If using multiple agents, must maintain SEPARATE configuration files
+
+Key portability problem: CLAUDE.md and .cursorrules can coexist but are NOT portable across tools. Teams using multiple agents need separate config for each — this is exactly the problem Uzera's Knowledge Trees solve with a single, universal, MCP-queryable knowledge layer.
+
+Claude Code context: 1 million tokens
+Cursor context: 128,000-200,000 tokens
+Both share fundamental weakness: rate limits and API dependencies that throttle productivity
+
+UZERA'S MCP ADVANTAGE
+-----------------------
+- Native MCP integration = works with ALL MCP-compatible agents automatically
+- One Knowledge Tree, queryable by Claude Code, Cursor, Copilot, OpenCode, any MCP client
+- No separate .cursorrules / CLAUDE.md / .copilot files needed
+- Structured and queryable (not flat files that hit context limits)
+- Tutorial content opportunity: "Connect Uzera to Claude Code + Cursor via MCP in 5 Minutes" = VERY HIGH engagement potential
+- "Why MCP + Knowledge Trees > MCP + RAG for Coding Agents" = strong technical differentiation
