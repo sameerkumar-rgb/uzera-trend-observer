@@ -1,6 +1,6 @@
-import json
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from urllib.parse import quote
 
 import httpx
 from fastapi import APIRouter, Query
@@ -49,7 +49,7 @@ async def get_reddit(sub: str = Query("programming"), q: str = Query("AI coding 
     if cached:
         return cached
 
-    url = f"https://www.reddit.com/r/{sub}/search.rss?q={q}&sort=hot&t=week&limit=10"
+    url = f"https://www.reddit.com/r/{quote(sub, safe='')}/search.rss?q={quote(q, safe='')}&sort=hot&t=week&limit=10"
     async with httpx.AsyncClient(timeout=10) as client:
         resp = await client.get(url, headers=HEADERS)
         resp.raise_for_status()
@@ -90,7 +90,7 @@ async def get_hackernews(q: str = Query("AI coding agent")):
     if cached:
         return cached
 
-    url = f"https://hn.algolia.com/api/v1/search?query={q}&tags=story&hitsPerPage=10"
+    url = f"https://hn.algolia.com/api/v1/search?query={quote(q, safe='')}&tags=story&hitsPerPage=10"
     async with httpx.AsyncClient(timeout=10) as client:
         resp = await client.get(url)
         resp.raise_for_status()
@@ -127,7 +127,7 @@ async def get_devto(tag: str = Query("ai")):
     if cached:
         return cached
 
-    url = f"https://dev.to/api/articles?tag={tag}&top=7&per_page=10"
+    url = f"https://dev.to/api/articles?tag={quote(tag, safe='')}&top=7&per_page=10"
     async with httpx.AsyncClient(timeout=10) as client:
         resp = await client.get(url, headers={**HEADERS, "Accept": "application/json"})
         resp.raise_for_status()
@@ -165,7 +165,7 @@ async def get_github(q: str = Query("AI coding agent")):
         return cached
 
     since = (datetime.now() - timedelta(days=7)).strftime("%Y-%m-%d")
-    url = f"https://api.github.com/search/repositories?q={q}+created:>{since}&sort=stars&order=desc&per_page=10"
+    url = f"https://api.github.com/search/repositories?q={quote(q, safe='')}+created:>{since}&sort=stars&order=desc&per_page=10"
     async with httpx.AsyncClient(timeout=10) as client:
         resp = await client.get(url, headers={"User-Agent": "UzeraRAG/1.0"})
         resp.raise_for_status()

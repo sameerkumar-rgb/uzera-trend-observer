@@ -1,4 +1,6 @@
+import asyncio
 import os
+
 from fastapi import APIRouter, HTTPException
 from backend.models import AskRequest
 from backend.config import OPENAI_API_KEY, KNOWLEDGE_DIR, EMBEDDING_MODEL, LLM_MODEL
@@ -16,7 +18,8 @@ async def ask_question(body: AskRequest):
 
     try:
         from backend.rag.query import ask
-        result = ask(body.question.strip())
+        # Run sync LangChain call in a thread to avoid blocking the event loop
+        result = await asyncio.to_thread(ask, body.question.strip())
         return result
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -29,7 +32,7 @@ async def ingest_knowledge():
 
     try:
         from backend.rag.ingest import ingest
-        count = ingest(KNOWLEDGE_DIR)
+        count = await asyncio.to_thread(ingest, KNOWLEDGE_DIR)
         return {"status": "ok", "message": f"Indexed {count} chunks into pgvector"}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -46,7 +49,6 @@ async def rag_status():
     try:
         from backend.rag.ingest import get_vectorstore
         vs = get_vectorstore()
-        # Try to get collection info
         result = vs.similarity_search("test", k=1)
         doc_count = -1  # Indicates collection exists but count unknown
     except Exception:

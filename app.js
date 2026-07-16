@@ -29,6 +29,7 @@ function openSettings() {
   document.getElementById('settSupabaseServiceKey').value = settings.supabaseServiceKey || '';
   document.getElementById('settSupabaseDbUrl').value = settings.supabaseDbUrl || '';
   document.getElementById('settOpenaiKey').value = settings.openaiKey || '';
+  document.getElementById('settAdminApiKey').value = settings.adminApiKey || '';
   setSettingsStatus('', '');
   document.getElementById('settingsModal').classList.add('open');
 }
@@ -51,6 +52,7 @@ async function saveSettings() {
     supabaseServiceKey: document.getElementById('settSupabaseServiceKey').value.trim(),
     supabaseDbUrl: document.getElementById('settSupabaseDbUrl').value.trim(),
     openaiKey: document.getElementById('settOpenaiKey').value.trim(),
+    adminApiKey: document.getElementById('settAdminApiKey').value.trim(),
   };
 
   // Save to localStorage (for frontend Supabase client)
@@ -190,13 +192,23 @@ async function pushSavedSettingsToBackend() {
   } catch { /* silent — backend may not be running */ }
 }
 
+function getAdminApiKey() {
+  return getSavedSettings().adminApiKey || '';
+}
+
 async function apiFetch(path, options = {}) {
   try {
-    const resp = await fetch(API_BASE + path, {
-      headers: { 'Content-Type': 'application/json', ...options.headers },
-      ...options,
-    });
-    if (!resp.ok) throw new Error(`API ${resp.status}`);
+    const headers = { 'Content-Type': 'application/json', ...options.headers };
+    // Attach admin key for protected endpoints
+    const adminKey = getAdminApiKey();
+    if (adminKey) {
+      headers['X-API-Key'] = adminKey;
+    }
+    const resp = await fetch(API_BASE + path, { ...options, headers });
+    if (!resp.ok) {
+      const body = await resp.json().catch(() => ({}));
+      throw new Error(body.detail || `API ${resp.status}`);
+    }
     return await resp.json();
   } catch (e) {
     console.warn('API call failed:', path, e.message);

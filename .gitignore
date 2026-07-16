@@ -1,5 +1,14 @@
 .env
+.env.local
+.env.production
+.env.*.local
 __pycache__/
 *.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
 .vercel/
 node_modules/
+chroma_db/
+*.log

@@ -1,6 +1,6 @@
 import os
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
@@ -15,12 +15,16 @@ from backend.routers import communities, state, external, rag
 _file_based_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJECT_ROOT = _file_based_root if os.path.isfile(os.path.join(_file_based_root, "index.html")) else os.getcwd()
 
+# Admin API key for protected endpoints (set via ADMIN_API_KEY env var)
+ADMIN_API_KEY = os.getenv("ADMIN_API_KEY", "")
+
 app = FastAPI(title="Uzera Trend Observer API", version="1.0.0")
 
+# CORS: allow all origins for public API, but do NOT allow credentials with wildcard
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -31,18 +35,23 @@ app.include_router(external.router)
 app.include_router(rag.router)
 
 
+def _require_admin(api_key: str | None):
+    """Verify the admin API key for protected endpoints."""
+    if not ADMIN_API_KEY:
+        raise HTTPException(status_code=503, detail="ADMIN_API_KEY not configured on server")
+    if api_key != ADMIN_API_KEY:
+        raise HTTPException(status_code=403, detail="Invalid or missing API key")
+
+
 @app.get("/api/health")
 async def health():
     return {
         "status": "ok",
         "service": "uzera-trend-observer",
-        "project_root": PROJECT_ROOT,
-        "index_exists": os.path.isfile(os.path.join(PROJECT_ROOT, "index.html")),
-        "cwd": os.getcwd(),
     }
 
 
-# --- Runtime config endpoint (set keys from frontend) ---
+# --- Runtime config endpoint (protected — requires ADMIN_API_KEY) ---
 
 class ConfigUpdate(BaseModel):
     supabase_url: str = ""
@@ -53,7 +62,8 @@ class ConfigUpdate(BaseModel):
 
 
 @app.post("/api/config")
-async def update_config(body: ConfigUpdate):
+async def update_config(body: ConfigUpdate, x_api_key: str | None = Header(None)):
+    _require_admin(x_api_key)
     updated = []
 
     if body.supabase_url:
@@ -99,18 +109,20 @@ async def config_status():
 
 
 @app.post("/api/seed")
-async def seed_database():
+async def seed_database(x_api_key: str | None = Header(None)):
+    _require_admin(x_api_key)
     try:
         from backend.seed import seed
         seed()
         return {"status": "ok", "message": "Seeded 47 communities + 4 KPIs"}
     except Exception as e:
-        return {"status": "error", "message": str(e)}
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 @app.post("/api/schema")
-async def run_schema():
+async def run_schema(x_api_key: str | None = Header(None)):
     """Execute the schema.sql against the Supabase database."""
+    _require_admin(x_api_key)
     try:
         db = database.get_supabase()
         schema_path = os.path.join(
@@ -141,15 +153,13 @@ async def run_schema():
             }
         return {"status": "ok", "message": f"Executed {executed} statements"}
     except Exception as e:
-        return {
-            "status": "error",
-            "message": str(e),
-            "hint": "Copy schema.sql content and run it in Supabase SQL Editor instead"
-        }
+        raise HTTPException(
+            status_code=500,
+            detail=f"{str(e)} — Hint: Copy schema.sql content and run it in Supabase SQL Editor instead",
+        )
 
 
 # --- Static file serving (for local dev) ---
-# Explicit routes for static files, registered on the app directly.
 
 @app.get("/", include_in_schema=False)
 async def serve_index():

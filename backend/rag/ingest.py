@@ -12,14 +12,9 @@ from backend.config import (
 
 
 def _get_connection_string() -> str:
-    # Supabase URL format: https://<project>.supabase.co
-    # PG connection: postgresql://postgres.<project>:<password>@aws-0-<region>.pooler.supabase.com:6543/postgres
-    # We use the direct connection via service key approach
-    # The connection string should be set as SUPABASE_DB_URL env var, or constructed from SUPABASE_URL
     db_url = os.getenv("SUPABASE_DB_URL", "")
     if db_url:
         return db_url
-    # Fallback: construct from Supabase URL (user must set SUPABASE_DB_URL for pgvector)
     raise RuntimeError(
         "SUPABASE_DB_URL must be set for pgvector. "
         "Format: postgresql://postgres.[project]:[password]@aws-0-[region].pooler.supabase.com:6543/postgres"
@@ -44,7 +39,14 @@ def get_vectorstore(embeddings=None):
     )
 
 
-def ingest(source_path: str | None = None):
+def ingest(source_path: str | None = None, *, clean: bool = True):
+    """Ingest documents into pgvector.
+
+    Args:
+        source_path: Directory or file to ingest. Defaults to KNOWLEDGE_DIR.
+        clean: If True (default), deletes existing collection before re-indexing.
+               Set to False for incremental/additive ingestion.
+    """
     source = source_path or KNOWLEDGE_DIR
     if not os.path.exists(source):
         raise FileNotFoundError(f"Knowledge directory not found: {source}")
@@ -69,7 +71,7 @@ def ingest(source_path: str | None = None):
         collection_name="uzera_knowledge",
         connection=_get_connection_string(),
         use_jsonb=True,
-        pre_delete_collection=True,
+        pre_delete_collection=clean,
     )
 
     return len(chunks)
